@@ -102,6 +102,8 @@ pub struct Studio {
     hint: String,
     message: (String, bool),
     fit_next: bool,
+    /// Vergrößerung beim ersten Einpassen.
+    start_zoom: f32,
     renderer: Option<Arc<Mutex<render::Renderer>>>,
     next_texture: u64,
     dialog: (mpsc::Sender<Chosen>, mpsc::Receiver<Chosen>),
@@ -131,7 +133,10 @@ impl Studio {
             playing: true,
             looped: true,
             speed: 1.0,
-            camera: render::Camera::default(),
+            camera: {
+                let start = render::Camera::default();
+                render::Camera { yaw: options.camera.map_or(start.yaw, |c| c.0.to_radians()), ..start }
+            },
             mode: Mode::Orbit,
             show: Toggles {
                 texture: true,
@@ -154,6 +159,7 @@ impl Studio {
             hint: String::new(),
             message: (String::new(), false),
             fit_next: true,
+            start_zoom: options.camera.map_or(1.0, |c| c.1),
             renderer,
             next_texture: 1,
             dialog: mpsc::channel(),
@@ -539,6 +545,7 @@ impl Studio {
         let (mut frame, names, bounds) = self.build_frame();
         if self.fit_next && bounds.0.x <= bounds.1.x {
             self.camera.fit(bounds.0, bounds.1);
+            self.camera.zoom(std::mem::replace(&mut self.start_zoom, 1.0).ln());
             self.fit_next = false;
         }
         if self.show.floor {
@@ -1480,9 +1487,17 @@ pub struct StartOptions {
     pub screenshot: Option<PathBuf>,
     view: Option<View>,
     skeleton: bool,
+    camera: Option<(f32, f32)>,
 }
 
 impl StartOptions {
+    /// „Grad“ oder „Grad,Vergrößerung“, z. B. „180,1.4“. Liefert, ob der Text verständlich war.
+    pub fn start_camera(&mut self, text: &str) -> bool {
+        let (turn, zoom) = text.split_once(',').unwrap_or((text, "1"));
+        self.camera = turn.parse().ok().zip(zoom.parse().ok()).filter(|c: &(f32, f32)| c.0.is_finite() && c.1.is_finite() && c.1 > 0.0);
+        self.camera.is_some()
+    }
+
     /// Startet direkt in einem anderen Reiter („texturen“, „daten“) oder mit Drahtgitter und Knochen („skelett“).
     pub fn start_view(&mut self, name: &str) {
         self.skeleton = name == "skelett";

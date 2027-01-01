@@ -9,6 +9,7 @@ const HELP: &str = "GR2 Studio
 Aufruf: gr2-studio [Dateien …]
   --screenshot <bild.png>   Fenster öffnen, Bild speichern, beenden
   --ansicht <texturen|daten|skelett>  mit dieser Ansicht starten
+  --kamera <Grad[,Zoom]>    Blickrichtung zu Beginn, z. B. 180,1.4
   --blender <datei.glb>     GR2-Dateien für Blender speichern, ohne Fenster
   --plugin-zip <datei.zip>  Blender-Plugin speichern, ohne Fenster
   --beispiel <datei.gr2>    Beispielfigur speichern, ohne Fenster";
@@ -29,6 +30,11 @@ fn main() {
                 None => fail("--screenshot braucht einen Dateinamen."),
             },
             Some("--ansicht") => options.start_view(args.next().unwrap_or_default().to_str().unwrap_or_default()),
+            Some("--kamera") => {
+                if !options.start_camera(args.next().unwrap_or_default().to_str().unwrap_or_default()) {
+                    fail("--kamera braucht eine Zahl in Grad, z. B. 180 oder 180,1.4.");
+                }
+            }
             Some("--blender") => match args.next() {
                 Some(p) => convert = Some(PathBuf::from(p)),
                 None => fail("--blender braucht einen Dateinamen."),
