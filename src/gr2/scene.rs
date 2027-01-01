@@ -15,6 +15,12 @@ pub struct Transform {
     pub scale: Mat3,
 }
 
+impl Default for Transform {
+    fn default() -> Self {
+        Self::IDENTITY
+    }
+}
+
 impl Transform {
     pub const IDENTITY: Self = Self { position: Vec3::ZERO, rotation: Quat::IDENTITY, scale: Mat3::IDENTITY };
 
@@ -142,6 +148,8 @@ pub struct TrackGroup {
     pub vectors: Vec<VectorTrack>,
     /// (Spurname, Zeitpunkt, Text)
     pub texts: Vec<(String, f32, String)>,
+    /// Startposition der Bewegung. Sie gilt beim Abspielen statt der des Modells.
+    pub placement: Transform,
     pub loop_translation: Vec3,
     pub flags: u32,
     index: HashMap<String, usize>,
@@ -355,7 +363,8 @@ fn read_track_group(o: &Obj) -> TrackGroup {
     }
     let loop_translation = o.array("LoopTranslation").map_or(Vec3::ZERO, Vec3::from_array);
     let flags = o.int("AccumulationFlags").unwrap_or(0) as u32;
-    TrackGroup { loop_translation, flags, ..TrackGroup::new(o.text("Name"), tracks, vectors, texts) }
+    let placement = transform(o, "InitialPlacement");
+    TrackGroup { placement, loop_translation, flags, ..TrackGroup::new(o.text("Name"), tracks, vectors, texts) }
 }
 
 impl Scene {

@@ -18,7 +18,8 @@ Die Oberfläche des Programms ist zurzeit auf Deutsch.
 | | |
 |---|---|
 | ![Metin2-Sura mit mehreren geladenen Animationen](shots/sura.jpg)<br>Metin2-Sura mit mehreren geladenen Animationen | ![Metin2-Ninja beim Laufen](shots/ninja.jpg)<br>Metin2-Ninja beim Laufen |
-| ![Metin2-Schamanin](shots/shaman.jpg)<br>Metin2-Schamanin | ![Metin2-Feuertiger](shots/tiger.jpg)<br>Metin2-Feuertiger |
+| ![Metin2-Schamanin](shots/shaman.jpg)<br>Metin2-Schamanin | ![Metin2-Feuertiger beim Laufen](shots/tiger.jpg)<br>Metin2-Feuertiger beim Laufen |
+| ![Metin2-Löwe](shots/lion.jpg)<br>Metin2-Löwe | ![Metin2-Pferd](shots/horse.jpg)<br>Metin2-Pferd |
 | ![Textur mit der Netz-Abwicklung darüber](shots/texture.jpg)<br>Textur mit der Netz-Abwicklung darüber | ![Skelett, Knochennamen und Drahtgitter](shots/skeleton.jpg)<br>Skelett, Knochennamen und Drahtgitter |
 | ![Die mitgelieferte Beispielfigur](shots/main.png)<br>Die mitgelieferte Beispielfigur | |
 

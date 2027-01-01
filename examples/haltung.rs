@@ -18,7 +18,7 @@ fn main() {
             let Some(k) = m.skeleton.map(|k| &model.skeletons[k]) else { continue };
             let an = a[3].parse::<usize>().ok().and_then(|n| anims.animations.get(n));
             let group = an.and_then(|an| anims.group_for(an, &model, m)).map(|g| &anims.groups[g]);
-            let place = m.placement.matrix();
+            let place = pose::placement(m.placement.matrix(), k, group);
             let world = match an {
                 Some(an) => {
                     let clock = Clock { time, duration: an.duration, time_step: an.time_step, looped: false };

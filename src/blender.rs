@@ -178,6 +178,7 @@ impl Rig {
         let bones = &self.skeleton.bones;
         let frames = (a.duration * fps).round().clamp(0.0, 100_000.0) as usize + 1;
         let inverse = c.inverse();
+        let placement = pose::placement(self.placement, &self.skeleton, group);
         let order = self.order();
         let mut out = vec![Vec::with_capacity(frames); bones.len()];
         let mut last = vec![Quat::IDENTITY; bones.len()];
@@ -187,7 +188,7 @@ impl Rig {
             let clock = Clock { time, duration: a.duration, time_step: a.time_step, looped: false };
             let world = pose::world_pose(&self.skeleton, group, &clock);
             for &i in &order {
-                let moved = c * (self.placement * world[i] * bones[i].inverse_world) * inverse;
+                let moved = c * (placement * world[i] * bones[i].inverse_world) * inverse;
                 let want = moved * self.rest[i];
                 // Lage dieses Knochens, wenn er nur seinem Elternteil folgt.
                 let base = match bones[i].parent {

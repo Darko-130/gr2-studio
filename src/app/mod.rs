@@ -419,7 +419,6 @@ impl Studio {
     /// Haltung eines Modells im Raum des Fensters.
     fn posed(&self, doc: &Doc, model: &Model) -> Vec<Mat4> {
         let Some(k) = model.skeleton.map(|k| &doc.scene.skeletons[k]) else { return Vec::new() };
-        let place = Self::to_view(&doc.scene) * model.placement.matrix();
         let playing = self.play.and_then(|(d, a)| {
             let source = &self.docs[d].scene;
             let animation = &source.animations[a];
@@ -434,6 +433,8 @@ impl Studio {
             }
             None => pose::rest_pose(k),
         };
+        let place = pose::placement(model.placement.matrix(), k, playing.map(|p| p.1));
+        let place = Self::to_view(&doc.scene) * place;
         world.into_iter().map(|w| place * w).collect()
     }
 

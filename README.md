@@ -18,7 +18,8 @@ The program's interface is currently in German.
 | | |
 |---|---|
 | ![Metin2 Sura with several animations loaded](shots/sura.jpg)<br>Metin2 Sura with several animations loaded | ![Metin2 Ninja running](shots/ninja.jpg)<br>Metin2 Ninja running |
-| ![Metin2 Shaman](shots/shaman.jpg)<br>Metin2 Shaman | ![Metin2 fire tiger](shots/tiger.jpg)<br>Metin2 fire tiger |
+| ![Metin2 Shaman](shots/shaman.jpg)<br>Metin2 Shaman | ![Metin2 fire tiger running](shots/tiger.jpg)<br>Metin2 fire tiger running |
+| ![Metin2 lion](shots/lion.jpg)<br>Metin2 lion | ![Metin2 horse](shots/horse.jpg)<br>Metin2 horse |
 | ![Texture with the mesh layout on top](shots/texture.jpg)<br>Texture with the mesh layout on top | ![Skeleton, bone names and wireframe](shots/skeleton.jpg)<br>Skeleton, bone names and wireframe |
 | ![The included sample figure](shots/main.png)<br>The included sample figure | |
 

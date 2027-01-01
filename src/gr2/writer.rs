@@ -600,7 +600,7 @@ impl Writer {
                 V::L(tracks),
                 V::L(Many(0, None)),
                 V::L(texts),
-                V::T(&Transform::IDENTITY),
+                V::T(&g.placement),
                 V::I((g.flags | 2) as i64),
                 V::F(&g.loop_translation.to_array()),
                 V::P(None),

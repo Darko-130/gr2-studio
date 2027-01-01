@@ -152,6 +152,42 @@ fn opening_files() {
     assert!(same_file(&good, &folder.join(".").join("figur.gr2")));
 }
 
+/// Viele Tiere drehen die Wurzel um 90°: einmal in der Startposition des
+/// Modells, einmal in der Animation. Beim Abspielen darf nur eine davon zählen.
+#[test]
+fn animation_brings_its_own_placement() {
+    use glam::Quat;
+    let mut b = Bench::new();
+    let ctx = b.ctx.clone();
+    let folder = std::env::temp_dir().join(format!("gr2-studio-lage-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let turn = Quat::from_rotation_x(std::f32::consts::FRAC_PI_2);
+    let mut scene = demo::scene();
+    let straight = scene.clone();
+    scene.models[0].placement.rotation = turn;
+    scene.models[0].placement.position = Vec3::Y;
+    let path = folder.join("tier.gr2");
+    std::fs::write(&path, writer::write(&scene)).unwrap();
+    b.app.open(&ctx, vec![path.clone()], false);
+    let root = |b: &Bench| b.app.posed(&b.app.docs[0], &b.app.docs[0].models[0])[0];
+    b.app.time = 0.0;
+    let moving = root(&b);
+    b.app.play = None;
+    let (_, rest, at) = root(&b).to_scale_rotation_translation();
+    assert!(rest.angle_between(turn) < 1e-3 && at.y > 0.9, "ohne Animation zählt das Modell");
+    std::fs::write(&path, writer::write(&straight)).unwrap();
+    b.app.open(&ctx, vec![path.clone()], false);
+    b.app.time = 0.0;
+    assert!(moving.abs_diff_eq(root(&b), 1e-4), "mit Animation nur deren Startposition");
+    // Eine eigene Startposition der Animation übersteht das Speichern.
+    for g in &mut scene.groups {
+        g.placement = scene.models[0].placement;
+    }
+    std::fs::write(&path, writer::write(&scene)).unwrap();
+    b.app.open(&ctx, vec![path], false);
+    assert_eq!(b.app.docs[0].scene.groups[0].placement, scene.models[0].placement);
+}
+
 #[test]
 fn menu_entry() {
     let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/menue_test");

@@ -23,6 +23,14 @@ fn local(group: Option<&TrackGroup>, name: &str, rest: &Transform, c: &Clock) ->
     }
 }
 
+/// Lage des Modells im Raum. Bewegt die Animation die Wurzel, zählt ihre eigene
+/// Startposition: Die des Modells steckt dann schon in der Wurzelspur und würde
+/// sonst doppelt wirken (liegende Tiere, schwebende Figuren).
+pub fn placement(model: Mat4, skeleton: &Skeleton, group: Option<&TrackGroup>) -> Mat4 {
+    let moves = |g: &&TrackGroup| skeleton.bones.iter().any(|b| b.parent.is_none() && g.track(&b.name).is_some());
+    group.filter(moves).map_or(model, |g| g.placement.matrix())
+}
+
 /// Weltmatrizen aller Knochen, relativ zum Modell.
 pub fn world_pose(skeleton: &Skeleton, group: Option<&TrackGroup>, clock: &Clock) -> Vec<Mat4> {
     let locals: Vec<Mat4> =

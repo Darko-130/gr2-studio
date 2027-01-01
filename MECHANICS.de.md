@@ -61,7 +61,8 @@ Werte ohne Fundstelle sind mit *geschätzt* oder *eigene Wahl* gekennzeichnet.
 ## 4. Skelett und Verformung
 
 - Knochenmatrix (0x180001090) = Verschiebung · Drehung · (Skalierung samt Scherung).
-- Weltmatrix = Startposition des Modells · Elternkette. Ohne Startposition sind manche Beispiele um Meter verschoben.
+- Weltmatrix = Startposition · Elternkette. Ohne Startposition sind manche Beispiele um Meter verschoben.
+- In Ruhe zählt die Startposition des Modells. Bewegt eine Animation den Wurzelknochen, zählt stattdessen die ihrer Spurgruppe: Die des Modells steckt schon in der Wurzelspur. Wirken beide, liegen Tiere wie Tiger, Löwe und Pferd auf der Seite.
 - Punkt = Summe über bis zu 4 Knochen: Gewicht · Weltmatrix · inverse Ruhematrix · Punkt. Gewichte sind Bytes, Summe 255.
 - Knochennamen unterscheiden Groß- und Kleinschreibung (Beispiel: „L_Toe“ und „L_toe“); Spuren sind byteweise sortiert.
 - Achsen (0x180014070): Ziel = [rechts oben hinten]Ziel · [rechts oben hinten]Dateiᵀ · (Einheiten Ziel / Einheiten Datei), Ursprung vorher abziehen.

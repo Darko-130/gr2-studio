@@ -61,7 +61,8 @@ Values without a source are marked *estimated* or *own choice*.
 ## 4. Skeleton and deformation
 
 - Bone matrix (0x180001090) = translation · rotation · (scale including shear).
-- World matrix = initial placement of the model · parent chain. Without the initial placement, some samples are off by metres.
+- World matrix = initial placement · parent chain. Without the initial placement, some samples are off by metres.
+- At rest, the initial placement of the model counts. While an animation moves the root bone, the one of its track group counts instead: the root track already contains the model's. Applying both makes animals such as tiger, lion and horse lie on their side.
 - Point = sum over up to 4 bones: weight · world matrix · inverse rest matrix · point. Weights are bytes, sum 255.
 - Bone names are case-sensitive (example: "L_Toe" and "L_toe"); tracks are sorted bytewise.
 - Axes (0x180014070): target = [right up back]target · [right up back]fileᵀ · (target units / file units), after subtracting the origin.
