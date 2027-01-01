@@ -1,0 +1,5 @@
+/target/
+/dist/
+/*.zip
+/shots/now.png
+__pycache__/

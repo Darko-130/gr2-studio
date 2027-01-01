@@ -1,0 +1,37 @@
+[package]
+name = "gr2-studio"
+version = "0.1.0"
+edition = "2024"
+description = "GR2-Dateien ansehen, abspielen und mit Blender austauschen"
+
+[lib]
+name = "gr2_core"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "gr2-studio"
+path = "src/main.rs"
+required-features = ["app"]
+
+[features]
+default = ["app"]
+app = ["dep:eframe", "dep:egui", "dep:rfd", "dep:png", "dep:image"]
+
+[dependencies]
+glam = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+eframe = { version = "0.38", optional = true, default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+egui = { version = "0.38", optional = true }
+rfd = { version = "0.15", optional = true }
+png = { version = "0.17", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg", "bmp", "tga"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+strip = true

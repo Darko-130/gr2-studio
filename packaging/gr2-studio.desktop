@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GR2 Studio
+Comment=GR2-Dateien ansehen, abspielen und mit Blender austauschen
+Exec=gr2-studio %F
+Icon=gr2-studio
+Terminal=false
+Categories=Graphics;3DGraphics;
+StartupWMClass=gr2-studio
